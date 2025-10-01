@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>مطعم جنش — الصفحة الرئيسية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav-wrap">
+  <div class="container nav-inner">
+    <div class="brand">
+      <img src="assets/logo.png" alt="لوجو جنش" class="logo">
+      <span class="brand-text">مطعم جنش</span>
+    </div>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html" class="active">الرئيسية</a>
+      <a href="menu.html">المنيو</a>
+      <a href="cart.html">السلة <span class="cart-badge" id="cartCount">0</span></a>
+      <a href="contact.html">تواصل معنا</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <div class="hero-text">
+      <h1>أهلاً بيك في جنش — طعم يشهي ويطمن</h1>
+      <p class="lead">أطباق شعبية سخنة، خدمة سريعة، وأسعار تعطيك إحساس إنك كسبان 😋🔥</p>
+      <div class="hero-ctas">
+        <a href="menu.html" class="btn primary">شوف المنيو</a>
+        <a href="#offers" class="btn ghost">العروض دلوقتي</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="offers" class="section offers-section">
+  <div class="container">
+    <h2 class="section-title">أحلى العروض</h2>
+    <div class="grid cards-grid">
+      <!-- سيتم ملئها ديناميكي -->
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <h4>مطعم جنش</h4>
+      <p class="muted">📍 شبرا مصر - شارع أحمد حلمي</p>
+      <p class="muted">☎️ <span id="cashNumber">0123-456-789</span></p>
+    </div>
+    <div>
+      <h4>روابط سريعة</h4>
+      <ul class="footer-links">
+        <li><a href="menu.html">المنيو</a></li>
+        <li><a href="cart.html">السلة</a></li>
+        <li><a href="contact.html">تواصل معنا</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>تابعنا</h4>
+      <div class="socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 مطعم جنش — الأكل عندنا ليه طعم تاني
+  </div>
+</footer>
+
+<script>
+  const cartCountEl = document.getElementById("cartCount");
+  const cashNumberEl = document.getElementById("cashNumber");
+  const offersSection = document.querySelector('.offers-section .cards-grid');
+
+  // ===== تحديث السلة =====
+  let cart = JSON.parse(localStorage.getItem("jsnsh_cart") || "[]");
+  function updateBadge() {
+    cartCountEl.textContent = cart.reduce((sum,i)=>sum+(i.qty||1),0);
+  }
+  updateBadge();
+
+  function addToCart(name, price) {
+    price = Number(price);
+    const idx = cart.findIndex(i=>i.name===name);
+    if(idx>=0) cart[idx].qty = (cart[idx].qty||1)+1;
+    else cart.push({name, price, qty:1});
+    localStorage.setItem("jsnsh_cart", JSON.stringify(cart));
+    updateBadge();
+    showToast(`${name} اتضف للسلة 👍`);
+  }
+
+  function showToast(msg){
+    const t = document.createElement("div");
+    t.className="mini-toast"; t.textContent=msg;
+    document.body.appendChild(t);
+    setTimeout(()=>t.classList.add("visible"),20);
+    setTimeout(()=>{t.classList.remove("visible"); setTimeout(()=>t.remove(),350);},2500);
+  }
+
+  const style = document.createElement("style");
+  style.innerHTML=`
+    .mini-toast{
+      position:fixed; left:16px; bottom:16px; 
+      background:linear-gradient(90deg,#ff6a00,#ff9e2c);
+      color:#fff; padding:10px 14px; border-radius:10px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.12);
+      transform:translateY(20px); opacity:0; transition:all .35s ease; z-index:9999; font-weight:700;
+    }  
+    .mini-toast.visible{transform:translateY(0); opacity:1}
+  `;
+  document.head.appendChild(style);
+
+  // ===== عرض العروض ديناميك =====
+  function renderOffers() {
+    offersSection.innerHTML = '';
+    const offers = JSON.parse(localStorage.getItem('jsnsh_offers') || '[]');
+    offers.forEach(off=>{
+      const card = document.createElement('article');
+      card.className = "card";
+      card.innerHTML = `
+        <img src="${off.img}" alt="${off.name}" loading="lazy">
+        <div class="card-info">
+          <h3>${off.name}</h3>
+          <span class="price">${off.price} ج</span>
+          <button class="btn-sm add-to-cart" data-name="${off.name}" data-price="${off.price}">أضف</button>
+        </div>
+      `;
+      offersSection.appendChild(card);
+      card.querySelector('button').addEventListener('click', ()=>{
+        addToCart(off.name, off.price);
+      });
+    });
+  }
+
+  // ===== تحديث رقم الكاش =====
+  function renderCash() {
+    const cash = localStorage.getItem('jsnsh_cash') || "0123-456-789";
+    cashNumberEl.textContent = cash;
+  }
+
+  renderOffers();
+  renderCash();
+
+  // ===== تحديث تلقائي كل 2 ثانية =====
+  setInterval(()=>{
+    renderOffers();
+    renderCash();
+  }, 2000);
+
+</script>
+</body>
+</html>

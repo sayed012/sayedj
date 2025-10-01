@@ -1,0 +1,160 @@
+/* =========================
+   cart.css — ستايل السلة
+   ========================= */
+
+:root{
+  --orange-1: #ff6a00;
+  --orange-2: #ff9e2c;
+  --bg: #fffdf9;
+  --text: #222;
+  --muted: #666;
+  --card-shadow: rgba(17,17,17,0.08);
+  --radius: 14px;
+}
+
+body{
+  margin:0;
+  font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.45;
+}
+
+.container{
+  width:min(1200px,94%);
+  margin:0 auto;
+  padding:20px 0;
+}
+
+header{
+  background: linear-gradient(90deg, var(--orange-1), var(--orange-2));
+  padding:14px 0;
+  text-align:center;
+  color:white;
+  margin-bottom:20px;
+}
+
+header h1{margin:0;font-size:24px;font-weight:700}
+
+header nav{margin-top:10px}
+header nav a{
+  color:white;
+  text-decoration:none;
+  margin:0 10px;
+  font-weight:600;
+  padding:6px 12px;
+  border-radius:8px;
+  transition:all .25s ease;
+}
+header nav a.active, header nav a:hover{
+  background: rgba(255,255,255,0.2);
+}
+
+/* ====== السلة ====== */
+.cart-container{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+  max-width:700px;
+  margin:0 auto;
+}
+
+.cart-items{
+  list-style:none;
+  padding:0;
+  margin:0;
+  background:white;
+  border-radius:var(--radius);
+  box-shadow:0 8px 20px var(--card-shadow);
+  overflow:hidden;
+}
+
+.cart-items li{
+  display:flex;
+  justify-content:space-between;
+  padding:12px 16px;
+  border-bottom:1px solid #eee;
+}
+
+.cart-items li:last-child{
+  border-bottom:none;
+}
+
+.cart-items button{
+  background:linear-gradient(90deg,var(--orange-1),var(--orange-2));
+  border:none;
+  color:white;
+  padding:4px 10px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:700;
+  transition:transform .25s ease;
+}
+
+.cart-items button:hover{
+  transform:translateY(-2px);
+}
+
+/* ====== الإجمالي ====== */
+.cart-summary{
+  display:flex;
+  justify-content:space-between;
+  padding:12px 16px;
+  font-size:18px;
+  font-weight:700;
+  background:white;
+  border-radius:var(--radius);
+  box-shadow:0 8px 20px var(--card-shadow);
+}
+
+/* ====== نموذج الطلب ====== */
+.order-form{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  background:white;
+  padding:16px;
+  border-radius:var(--radius);
+  box-shadow:0 8px 20px var(--card-shadow);
+}
+
+.order-form label{
+  font-weight:600;
+}
+
+.order-form input,
+.order-form textarea,
+.order-form select{
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  font-size:16px;
+  width:100%;
+  box-sizing:border-box;
+}
+
+.order-form button{
+  margin-top:10px;
+  padding:12px 18px;
+  border:none;
+  border-radius:999px;
+  font-weight:700;
+  cursor:pointer;
+  background:linear-gradient(90deg,var(--orange-1),var(--orange-2));
+  color:white;
+  font-size:16px;
+  transition:transform .25s ease;
+}
+
+.order-form button:hover{
+  transform:translateY(-3px);
+}
+
+/* رقم الكاش */
+.cash-info{
+  padding:10px 14px;
+  border-radius:10px;
+  background:linear-gradient(90deg,#ff6a00,#ff9e2c);
+  color:white;
+  font-weight:700;
+}
